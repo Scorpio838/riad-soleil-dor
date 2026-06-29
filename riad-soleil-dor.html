@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riad Soleil d'Or — Médina de Marrakech</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:     #C9A84C;
+    --gold-lt:  #E8C97A;
+    --rust:     #B5502A;
+    --teal:     #1B5C5C;
+    --cream:    #F8F2E6;
+    --dark:     #0D1A14;
+    --charcoal: #1E2A24;
+    --sand:     #D9C49A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: linear-gradient(to bottom, rgba(13,26,20,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--cream); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+
+  .nav-links a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.85;
+    transition: color 0.2s, opacity 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-lt); opacity: 1; }
+
+  .nav-cta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-lt); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 680px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(13,26,20,0.92) 0%, rgba(13,26,20,0.35) 55%, rgba(13,26,20,0.6) 100%),
+      url('https://images.unsplash.com/photo-1548820707-95f36f4fe2b8?w=1400&q=80') center/cover no-repeat;
+  }
+
+  /* Zellige ornament top-right */
+  .hero-ornament {
+    position: absolute;
+    top: 0; right: 0;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle at 80% 20%, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 160px; height: 160px;
+    border: 1px solid rgba(201,168,76,0.3);
+    transform: rotate(45deg);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 24px 96px;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+    margin-bottom: 40px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-price-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 10px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 16px 40px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: transparent;
+    padding: 16px 40px;
+    text-decoration: none;
+    border: 1px solid rgba(248,242,230,0.4);
+    cursor: pointer;
+    transition: border-color 0.25s, color 0.25s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 16px 32px;
+    flex-wrap: wrap;
+  }
+  .strip-item {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--dark);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .strip-dot { width: 4px; height: 4px; background: var(--dark); opacity: 0.4; border-radius: 50%; }
+
+  /* ── EXPERIENCE ── */
+  .section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-lt); }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--sand);
+    max-width: 560px;
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 80px 0 0;
+  }
+
+  .exp-img-block {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .exp-img-block img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+  }
+  .exp-img-block:hover img { transform: scale(1.04); }
+
+  .exp-img-block.offset { margin-top: 60px; }
+
+  .exp-text-block {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 60px 0 0;
+    align-items: start;
+  }
+
+  /* ── SUNSET DINER SECTION ── */
+  .sunset-section {
+    background: var(--charcoal);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .sunset-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .sunset-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .sunset-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sunset-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--charcoal));
+  }
+
+  .sunset-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 40px;
+  }
+
+  .sunset-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .sunset-price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .sunset-price-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--sand);
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .menu-list {
+    list-style: none;
+    margin: 32px 0;
+  }
+  .menu-list li {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--cream);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .menu-list li::before {
+    content: '✦';
+    font-size: 0.55rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 10px 20px;
+    margin-top: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  /* ── GALLERY ── */
+  .gallery-wrap { padding: 0 0 100px; }
+
+  .gallery-header { padding: 100px 48px 60px; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 320px 320px;
+    gap: 3px;
+  }
+  .gallery-grid .g-item { overflow: hidden; }
+  .gallery-grid .g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .gallery-grid .g-item:hover img { transform: scale(1.05); }
+  .gallery-grid .g-item.tall { grid-row: span 2; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--charcoal) 100%);
+    padding: 100px 48px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .testimonial-card {
+    background: rgba(13,26,20,0.5);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 36px 32px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .testimonial-origin {
+    font-size: 0.78rem;
+    color: var(--sand);
+    margin-top: 4px;
+  }
+
+  /* ── INFO CARDS ── */
+  .info-section {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .info-card {
+    padding: 48px 36px;
+    background: var(--charcoal);
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+  .info-card:last-child { border-right: none; }
+
+  .info-icon {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .info-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .info-card-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--sand);
+  }
+
+  /* ── RESERVATION ── */
+  .reservation-section {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px;
+    text-align: center;
+    background:
+      linear-gradient(rgba(13,26,20,0.88), rgba(13,26,20,0.88)),
+      url('https://images.unsplash.com/photo-1545126892-3c06b54c0df0?w=1400&q=80') center/cover no-repeat;
+  }
+
+  .res-inner { max-width: 700px; margin: 0 auto; }
+
+  .res-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 48px 0 24px;
+  }
+
+  .res-input {
+    background: rgba(248,242,230,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--cream);
+    padding: 16px 20px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .res-input::placeholder { color: rgba(248,242,230,0.35); }
+  .res-input:focus { border-color: var(--gold); }
+
+  .res-input.full { grid-column: 1 / -1; }
+
+  .res-note {
+    font-size: 0.78rem;
+    color: var(--sand);
+    opacity: 0.7;
+    margin-top: 16px;
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060E0A;
+    padding: 60px 48px 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .footer-brand-sub {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--sand);
+    opacity: 0.7;
+    max-width: 300px;
+  }
+
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    font-size: 0.85rem;
+    color: var(--sand);
+    opacity: 0.75;
+    padding: 6px 0;
+    cursor: pointer;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .footer-col ul li:hover { opacity: 1; color: var(--cream); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--sand);
+    opacity: 0.5;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-social a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--sand);
+    opacity: 0.6;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .footer-social a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── ZELLIGE DIVIDER ── */
+  .zellige-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 12px 0;
+    color: var(--gold);
+    opacity: 0.4;
+    font-size: 0.9rem;
+    letter-spacing: 6px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .section { padding: 70px 24px; }
+    .experience-grid { grid-template-columns: 1fr; }
+    .exp-img-block.offset { margin-top: 0; }
+    .exp-text-block { grid-template-columns: 1fr; gap: 32px; }
+    .sunset-inner { grid-template-columns: 1fr; }
+    .sunset-visual { aspect-ratio: 16/9; }
+    .sunset-visual::after { background: linear-gradient(to top, var(--charcoal) 0%, transparent 60%); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-grid .g-item.tall { grid-row: span 1; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .info-card { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .res-form { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .sunset-content { padding: 40px 24px; }
+    .gallery-header { padding: 70px 24px 40px; }
+    .testimonials-section { padding: 70px 24px; }
+    .info-section { padding: 70px 24px; }
+    .reservation-section { padding: 80px 24px; }
+    footer { padding: 50px 24px 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-logo" href="#"><span>Riad</span> Soleil d'Or</a>
+  <ul class="nav-links">
+    <li><a href="#experience">L'Expérience</a></li>
+    <li><a href="#menu">Dîner Royal</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#reservation">Réservation</a></li>
+  </ul>
+  <a class="nav-cta" href="#reservation">Réserver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Médina de Marrakech · Terrasse Panoramique</div>
+    <h1 class="hero-title">Coucher de Soleil<br><em>&amp; Dîner Royal</em></h1>
+    <p class="hero-subtitle">Vue 360° sur la Médina · Tous les soirs 18h – 22h</p>
+    <div class="hero-price-badge">À partir de 250 DH / personne</div>
+    <div class="hero-cta-group">
+      <a href="#reservation" class="btn-primary">Réserver votre table</a>
+      <a href="#menu" class="btn-secondary">Voir le menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">✦ Tenue correcte exigée</div>
+  <div class="strip-item">✦ Menu traditionnel + Thé à la Menthe</div>
+  <div class="strip-item">✦ Vue panoramique 360°</div>
+  <div class="strip-item">✦ Réservation recommandée</div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding: 100px 48px;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+      <div>
+        <div class="section-eyebrow">L'Expérience</div>
+        <h2 class="section-title">Un soir suspendu<br>au-dessus des <em>toits dorés</em></h2>
+        <p class="section-body">
+          Au sommet de notre riad centenaire, la terrasse s'ouvre sur la Médina dans toute sa splendeur. Alors que le soleil embrase les minarets et les toits ocre de Marrakech, nous vous invitons à partager un dîner royal aux saveurs authentiques du Maroc profond.
+        </p>
+        <p class="section-body" style="margin-top:20px;">
+          Chaque table est une promesse — celle d'une soirée hors du temps, enveloppée dans les arômes du cumin, de la rose et de la menthe fraîche, bercée par la mélopée de la ville sainte.
+        </p>
+        <div class="zellige-divider" style="justify-content:flex-start; margin-top:36px;">◆ ◆ ◆</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:220px 180px; gap:12px;">
+        <div style="overflow:hidden; grid-row: span 2;">
+          <img src="https://images.unsplash.com/photo-1596627116790-af6f46ddabf5?w=600&q=80" alt="Terrasse du riad" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div style="overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1548820707-95f36f4fe2b8?w=400&q=80" alt="Coucher de soleil" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div style="overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1583418855568-30f3b5d0c8f5?w=400&q=80" alt="Décoration marocaine" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUNSET DINER -->
+<section id="menu" class="sunset-section">
+  <div class="sunset-inner">
+    <div class="sunset-visual">
+      <img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=800&q=80" alt="Dîner au coucher du soleil">
+    </div>
+    <div class="sunset-content">
+      <div class="section-eyebrow">Le Dîner Royal</div>
+      <h2 class="section-title" style="max-width:none;">Un festin<br><em>royal</em></h2>
+      <div class="sunset-price">
+        <span class="sunset-price-amount">250</span>
+        <span class="sunset-price-label">DH<br>par personne</span>
+      </div>
+      <ul class="menu-list">
+        <li>Salade marocaine &amp; briouates au fromage</li>
+        <li>Tajine d'agneau aux pruneaux et amandes</li>
+        <li>Couscous royal aux sept légumes</li>
+        <li>Pastilla au lait &amp; oranges à la cannelle</li>
+        <li>Thé à la menthe fraîche cérémonial</li>
+      </ul>
+      <div class="time-badge">
+        <span>🌅</span>
+        Tous les soirs · 18h – 22h
+      </div>
+      <a href="#reservation" class="btn-primary" style="margin-top:28px; display:inline-block;">Réserver une table</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerie" class="gallery-wrap">
+  <div class="gallery-header">
+    <div class="section-eyebrow">Galerie</div>
+    <h2 class="section-title">Un décor où le temps<br><em>s'arrête</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item tall">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" alt="Salon marocain">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1540541338537-1220059f4c30?w=600&q=80" alt="Piscine du riad">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1596627116790-af6f46ddabf5?w=600&q=80" alt="Terrasse coucher de soleil">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="Lanterne marocaine">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1528702748617-c64d49f918af?w=600&q=80" alt="Thé à la menthe">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-eyebrow" style="text-align:center;">Témoignages</div>
+    <h2 class="section-title" style="text-align:center; max-width:none;">Ce qu'ils ont <em>vécu</em></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">« Une soirée absolument magique. La vue sur la Médina au coucher du soleil est à couper le souffle, et le tajine d'agneau était le meilleur de tout notre voyage. »</p>
+        <div class="testimonial-author">Sophie &amp; Thomas M.</div>
+        <div class="testimonial-origin">Paris, France</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">« Le cadre est somptueux, le service irréprochable. On se sent comme des invités d'honneur du riad. Le thé à la menthe servi en fin de repas était un vrai rituel. »</p>
+        <div class="testimonial-author">Fatima Al-Rashid</div>
+        <div class="testimonial-origin">Dubaï, Émirats Arabes</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">« Impossible d'oublier cet instant — le muezzin au loin, le ciel qui vire au rose et or, et ce couscous qui vous réconcilie avec le monde. Un incontournable de Marrakech. »</p>
+        <div class="testimonial-author">Marco Delgado</div>
+        <div class="testimonial-origin">Barcelona, Espagne</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO CARDS -->
+<section class="info-section">
+  <div class="section-eyebrow">Informations pratiques</div>
+  <h2 class="section-title">Préparer votre <em>soirée</em></h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="info-icon">📍</span>
+      <div class="info-card-title">Localisation</div>
+      <p class="info-card-text">Derb Sidi Ahmed Ou Moussa, Médina de Marrakech — à 5 min à pied de la Place Jemaa el-Fna. Transfert depuis votre hôtel disponible sur demande.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🕌</span>
+      <div class="info-card-title">Tenue &amp; Décorum</div>
+      <p class="info-card-text">Tenue correcte exigée. Vêtements couvrant les épaules et les genoux appréciés, en signe de respect pour notre espace et notre culture. Tenue de ville bienvenue.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">📞</span>
+      <div class="info-card-title">Réservation</div>
+      <p class="info-card-text">Réservation recommandée 24h à l'avance. Groupes de plus de 8 personnes : merci de nous contacter directement. Annulation sans frais jusqu'à 12h avant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION FORM -->
+<section id="reservation" class="reservation-section">
+  <div class="res-inner">
+    <div class="section-eyebrow">Réservation</div>
+    <h2 class="section-title">Réservez votre table<br><em>dès maintenant</em></h2>
+    <p class="section-body" style="margin: 0 auto; text-align:center;">Une table nous est réservée — elle vous attend ce soir, ou bientôt.</p>
+    <form class="res-form" onsubmit="event.preventDefault(); alert('Demande envoyée. Nous vous confirmons par WhatsApp ou email sous 2h. شكراً !');">
+      <input type="text" class="res-input" placeholder="Votre prénom et nom" required>
+      <input type="tel" class="res-input" placeholder="Téléphone / WhatsApp" required>
+      <input type="email" class="res-input" placeholder="Adresse email" required>
+      <input type="date" class="res-input" required>
+      <select class="res-input full" style="cursor:pointer;">
+        <option value="" disabled selected>Nombre de personnes</option>
+        <option>1 personne</option>
+        <option>2 personnes</option>
+        <option>3 personnes</option>
+        <option>4 personnes</option>
+        <option>5 – 8 personnes</option>
+        <option>9+ personnes (groupe)</option>
+      </select>
+      <textarea class="res-input full" rows="3" placeholder="Demandes spéciales, allergies, occasions particulières…" style="resize:vertical;"></textarea>
+      <button type="submit" class="btn-primary full" style="cursor:pointer; width:100%;">Confirmer ma réservation</button>
+    </form>
+    <p class="res-note">Vous recevrez une confirmation par WhatsApp ou email sous 2 heures · @riadsoleildor</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Riad Soleil d'Or</div>
+      <p class="footer-brand-sub">Un havre de paix au cœur de la Médina de Marrakech. Notre riad centenaire vous accueille dans l'authenticité de la tradition marocaine — depuis 1962.</p>
+      <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+        <span style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); padding:6px 16px; font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.2em; color:var(--gold);">GUIDE MICHELIN 2024</span>
+        <span style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); padding:6px 16px; font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.2em; color:var(--gold);">TRIPADVISOR #1</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigation</div>
+      <ul>
+        <li>L'Expérience</li>
+        <li>Le Dîner Royal</li>
+        <li>Galerie</li>
+        <li>Témoignages</li>
+        <li>Réservation</li>
+        <li>Nous Trouver</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li>+212 5 24 44 00 00</li>
+        <li>contact@riad-soleil-medina.com</li>
+        <li>Médina de Marrakech</li>
+        <li>Maroc · 40000</li>
+        <li style="margin-top:12px; opacity:0.5;">18h – 22h · 7j/7</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Riad Soleil d'Or · Médina de Marrakech — www.riad-soleil-medina.com</span>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">TripAdvisor</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
